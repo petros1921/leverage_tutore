@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leverage Tutor Guide</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <!-- Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+
+    <style>
+        /* ============================================================
+                   ROOT VARIABLES — Brand Identity
+                   ============================================================ */
+        :root {
+            --brand-primary: #0b1424;
+            --brand-secondary: #1a2538;
+            --brand-accent: #f5b81b;
+            --brand-accent-light: #facc15;
+            --brand-white: #f8f6f0;
+            --brand-gray: #94a3b8;
+            --brand-card-bg: #111c2e;
+            --brand-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            --brand-radius: 1.25rem;
+            --brand-transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ============================================================
+                   RESET & BASE
+                   ============================================================ */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: var(--brand-primary);
+            color: var(--brand-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.8rem;
+        }
+
+        /* ============================================================
+                   TYPOGRAPHY
+                   ============================================================ */
+        .section-badge {
+            display: inline-block;
+            background: rgba(245, 184, 27, 0.15);
+            color: var(--brand-accent);
+            font-weight: 600;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            margin-bottom: 0.75rem;
+            border: 1px solid rgba(245, 184, 27, 0.2);
+        }
+
+        .section-title {
+            font-size: 2.6rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title .highlight {
+            color: var(--brand-accent);
+        }
+
+        .section-sub {
+            color: var(--brand-gray);
+            max-width: 640px;
+            margin: 0.5rem auto 2.5rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ============================================================
+                   BUTTONS
+                   ============================================================ */
+        .btn-primary {
+            background: var(--brand-accent);
+            color: var(--brand-primary);
+            padding: 0.85rem 2.4rem;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--brand-transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 20px rgba(245, 184, 27, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #e6a800;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(245, 184, 27, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--brand-accent);
+            color: var(--brand-accent);
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            font-weight: 600;
+            transition: var(--brand-transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            background: var(--brand-accent);
+            color: var(--brand-primary);
+        }
+
+        /* ============================================================
+                   NAVIGATION
+                   ============================================================ */
+        .navbar {
+            background: rgba(11, 20, 36, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 0.9rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        /* For the navbar logo */
+        .logo-image {
+            height: 52px;
+            width: auto;
+            filter: invert(1);     /* Turns black text → white */
+            mix-blend-mode: screen;   /* Makes the white background transparent */
+            background: transparent;
+            display: block;
+            transition: var(--brand-transition);
+        }
+
+        .logo-image:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.92rem;
+            transition: var(--brand-transition);
+            letter-spacing: 0.3px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--brand-accent);
+            transition: var(--brand-transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.cta-nav {
+            background: var(--brand-accent);
+            color: var(--brand-primary);
+            padding: 0.45rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 700;
+        }
+
+        .nav-links a.cta-nav::after {
+            display: none;
+        }
+
+        .nav-links a.cta-nav:hover {
+            background: #e6a800;
+            transform: scale(1.04);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.6rem;
+            color: var(--brand-white);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* ============================================================
+                   HERO
+                   ============================================================ */
+        .hero {
+            padding: 4.5rem 0 5rem;
+            background: radial-gradient(ellipse at 20% 50%, #14233a 0%, var(--brand-primary) 70%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(245, 184, 27, 0.06) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        /* For the hero logo */
+        .hero-logo {
+            height: 80px;
+            width: auto;
+            filter: invert(1);              /* Turns black text → white */
+            mix-blend-mode: screen;         /* Makes the white background transparent */
+            background: transparent;
+            margin-bottom: 1.5rem;
+            animation: fadeUp 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero h1 .highlight {
+            color: var(--brand-accent);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--brand-gray);
+            max-width: 600px;
+            margin: 0.5rem auto 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin-top: 2.8rem;
+        }
+
+        .hero-badges .badge-item {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: rgba(255, 255, 255, 0.75);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-badges .badge-item i {
+            color: var(--brand-accent);
+            font-size: 0.8rem;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============================================================
+                   SECTIONS — General
+                   ============================================================ */
+        section {
+            padding: 4.5rem 0;
+        }
+
+        .section-dark {
+            background: var(--brand-primary);
+        }
+
+        .section-light {
+            background: var(--brand-secondary);
+        }
+
+        /* ============================================================
+                   ABOUT
+                   ============================================================ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--brand-gray);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-text ul {
+            list-style: none;
+            margin-top: 1.8rem;
+        }
+
+        .about-text ul li {
+            margin: 0.9rem 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-weight: 500;
+            color: var(--brand-white);
+        }
+
+        .about-text ul li i {
+            color: var(--brand-accent);
+            width: 26px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .about-image-wrap {
+            border-radius: var(--brand-radius);
+            overflow: hidden;
+            background: var(--brand-secondary);
+            box-shadow: var(--brand-shadow);
+            aspect-ratio: 4 / 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-image-wrap .placeholder-icon {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ============================================================
+                   SERVICES
+                   ============================================================ */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .service-card {
+            background: var(--brand-card-bg);
+            padding: 2rem 1.6rem;
+            border-radius: var(--brand-radius);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            text-align: center;
+            transition: var(--brand-transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(245, 184, 27, 0.2);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card .icon-wrap {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.2rem;
+            background: rgba(245, 184, 27, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--brand-accent);
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+
+        .service-card p {
+            color: var(--brand-gray);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        /* ============================================================
+                   SUBJECTS & CURRICULA
+                   ============================================================ */
+        .curriculum-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .curriculum-badge {
+            background: rgba(245, 184, 27, 0.12);
+            color: var(--brand-accent);
+            padding: 0.4rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 1px solid rgba(245, 184, 27, 0.15);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .curriculum-badge i {
+            font-size: 0.8rem;
+        }
+
+        .subjects-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+        }
+
+        .subject-tag {
+            background: var(--brand-card-bg);
+            color: var(--brand-white);
+            padding: 0.5rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: var(--brand-transition);
+        }
+
+        .subject-tag:hover {
+            border-color: var(--brand-accent);
+            color: var(--brand-accent);
+            transform: scale(1.04);
+        }
+
+        /* ============================================================
+                   TUTOR MODES
+                   ============================================================ */
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .mode-card {
+            background: var(--brand-card-bg);
+            padding: 2.2rem 1.8rem;
+            border-radius: var(--brand-radius);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--brand-transition);
+        }
+
+        .mode-card:hover {
+            border-color: rgba(245, 184, 27, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .mode-card .icon-wrap {
+            font-size: 2.8rem;
+            color: var(--brand-accent);
+            margin-bottom: 1rem;
+        }
+
+        .mode-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .mode-card p {
+            color: var(--brand-gray);
+            font-size: 0.92rem;
+        }
+
+        /* ============================================================
+                   "WE GIVE" — Value Props
+                   ============================================================ */
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .value-item {
+            background: var(--brand-card-bg);
+            padding: 1.6rem 1.2rem;
+            border-radius: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: var(--brand-transition);
+        }
+
+        .value-item:hover {
+            border-color: rgba(245, 184, 27, 0.15);
+            transform: scale(1.02);
+        }
+
+        .value-item i {
+            font-size: 2rem;
+            color: var(--brand-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .value-item h4 {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* ============================================================
+                   CONTACT
+                   ============================================================ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info p {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: var(--brand-gray);
+        }
+
+        .contact-info p i {
+            color: var(--brand-accent);
+            width: 24px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        .contact-info .location-detail {
+            margin-top: 1.5rem;
+        }
+
+        .map-wrap {
+            margin-top: 1.5rem;
+            border-radius: var(--brand-radius);
+            overflow: hidden;
+            height: 220px;
+            background: var(--brand-secondary);
+        }
+
+        .map-wrap iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .contact-form-wrap {
+            background: var(--brand-card-bg);
+            padding: 2.2rem;
+            border-radius: var(--brand-radius);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .contact-form-wrap h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-form-wrap input,
+        .contact-form-wrap textarea {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.8rem;
+            color: var(--brand-white);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--brand-transition);
+        }
+
+        .contact-form-wrap input::placeholder,
+        .contact-form-wrap textarea::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .contact-form-wrap input:focus,
+        .contact-form-wrap textarea:focus {
+            outline: none;
+            border-color: var(--brand-accent);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 0 3px rgba(245, 184, 27, 0.08);
+        }
+
+        .contact-form-wrap .btn-primary {
+            width: 100%;
+            justify-content: center;
+        }
+
+        #formFeedback {
+            margin-top: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* ============================================================
+                   FOOTER
+                   ============================================================ */
+        .footer {
+            background: var(--brand-primary);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 2.5rem 0;
+            text-align: center;
+        }
+
+        .footer-social a {
+            color: rgba(255, 255, 255, 0.3);
+            margin: 0 12px;
+            font-size: 1.3rem;
+            transition: var(--brand-transition);
+        }
+
+        .footer-social a:hover {
+            color: var(--brand-accent);
+            transform: translateY(-2px);
+        }
+
+        .footer p {
+            margin-top: 1.2rem;
+            font-size: 0.85rem;
+            color: var(--brand-gray);
+        }
+
+        .footer p .highlight {
+            color: var(--brand-accent);
+        }
+
+        /* ============================================================
+                   RESPONSIVE
+                   ============================================================ */
+        @media (max-width: 992px) {
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .modes-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2.6rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: var(--brand-primary);
+                padding: 1.2rem 0;
+                gap: 1.2rem;
+                text-align: center;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                margin-top: 0.8rem;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding: 3rem 0 3.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .hero-logo {
+                height: 60px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .modes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero-badges {
+                gap: 0.8rem;
+            }
+
+            .hero-badges .badge-item {
+                font-size: 0.75rem;
+                padding: 0.3rem 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-form-wrap {
+                padding: 1.5rem;
+            }
+
+            .container {
+                padding: 0 1.2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ============================================================
+    NAVIGATION
+    ============================================================ -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="logo-link">
+                <img src="photo_7_2026-07-05_20-30-38.jpg"
+                alt="Leverage Tutor Guide"
+                class="logo-image" />
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#subjects">Subjects</a></li>
+                <li><a href="#contact" class="cta-nav">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+    HERO
+    ============================================================ -->
+    <section id="home" class="hero">
+        <div class="container">
+            <!-- Logo in hero for extra brand presence -->
+            <img src="photo_7_2026-07-05_20-30-38.jpg"
+            alt="Leverage Tutor Guide"
+            class="hero-logo" />
+
+            <h1>Learn Today, <span class="highlight">Lead Tomorrow</span></h1>
+            <p>Your success is our mission. We provide expert tutoring and academic support to help you achieve your goals.</p>
+
+            <div class="hero-actions">
+                <a href="#contact" class="btn-primary">
+                    <i class="fas fa-phone-alt"></i> Register Now
+                </a>
+                <a href="#about" class="btn-outline">Learn More</a>
+            </div>
+
+            <div class="hero-badges">
+                <span class="badge-item"><i class="fas fa-check-circle"></i> Good Guidance</span>
+                <span class="badge-item"><i class="fas fa-check-circle"></i> Strong Foundation</span>
+                <span class="badge-item"><i class="fas fa-check-circle"></i> Smart Strategy</span>
+                <span class="badge-item"><i class="fas fa-check-circle"></i> Consistent Effort</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    ABOUT
+    ============================================================ -->
+    <section id="about" class="section-dark">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-badge"><i class="fas fa-graduation-cap"></i> Who We Are</span>
+                <h2 class="section-title">About <span class="highlight">Us</span></h2>
+                <p class="section-sub">Dedicated to empowering students through personalized education.</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Leverage Tutor Guide offers comprehensive tutoring services tailored to each learner's needs. We believe every student has unique potential — our role is to unlock it.</p>
+                    <ul>
+                        <li><i class="fas fa-user-graduate"></i> Skilled &amp; experienced tutors</li>
+                        <li><i class="fas fa-chart-line"></i> Proven results and progress tracking</li>
+                        <li><i class="fas fa-calendar-alt"></i> Flexible schedules to fit your life</li>
+                        <li><i class="fas fa-book-open"></i> Support for National &amp; Cambridge curricula</li>
+                    </ul>
+                </div>
+                <div class="about-image-wrap">
+                    <img src="Image.png" alt="Leverage Tutor Guide tutoring session" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    SERVICES
+    ============================================================ -->
+    <section id="services" class="section-light">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-badge"><i class="fas fa-cog"></i> What We Offer</span>
+                <h2 class="section-title">Our <span class="highlight">Services</span></h2>
+                <p class="section-sub">A wide range of academic support to help you excel.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon-wrap"><i class="fas fa-chalkboard"></i></div>
+                    <h3>Tutorials &amp; Education</h3>
+                    <p>Expert-led sessions for all levels</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrap"><i class="fas fa-pencil-alt"></i></div>
+                    <h3>Homework &amp; Assignment Help</h3>
+                    <p>Step-by-step guidance on assignments</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrap"><i class="fas fa-book-reader"></i></div>
+                    <h3>Reading &amp; Writing Guide</h3>
+                    <p>Improve literacy and composition skills</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrap"><i class="fas fa-check-double"></i></div>
+                    <h3>Test Taking Strategies</h3>
+                    <p>Techniques to boost exam performance</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrap"><i class="fas fa-smile"></i></div>
+                    <h3>Behavior Modification</h3>
+                    <p>Build positive study habits and focus</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrap"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Technical Skills</h3>
+                    <p>Computer, coding, and digital literacy</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon-wrap"><i class="fas fa-file-alt"></i></div>
+                    <h3>Course Development</h3>
+                    <p>Custom learning plans and materials</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    SUBJECTS & CURRICULA
+    ============================================================ -->
+    <section id="subjects" class="section-dark">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-badge"><i class="fas fa-book"></i> Academics</span>
+                <h2 class="section-title">Subjects &amp; <span class="highlight">Curricula</span></h2>
+                <p class="section-sub">Broad spectrum of subjects, aligned with both National and Cambridge standards.</p>
+            </div>
+
+            <div class="curriculum-group">
+                <span class="curriculum-badge"><i class="fas fa-flag"></i> National Curriculum</span>
+                <span class="curriculum-badge"><i class="fas fa-globe"></i> Cambridge Curriculum</span>
+            </div>
+
+            <div class="subjects-list">
+                <span class="subject-tag">Algebra</span>
+                <span class="subject-tag">Chemistry</span>
+                <span class="subject-tag">Geometry</span>
+                <span class="subject-tag">Computing</span>
+                <span class="subject-tag">Physics</span>
+                <span class="subject-tag">Environmental Science</span>
+                <span class="subject-tag">Biology</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    HOW WE DELIVER + WE GIVE
+    ============================================================ -->
+    <section class="section-light">
+        <div class="container">
+            <!-- Modes -->
+            <div class="text-center">
+                <span class="section-badge"><i class="fas fa-users"></i> Delivery</span>
+                <h2 class="section-title">How We <span class="highlight">Deliver</span></h2>
+            </div>
+
+            <div class="modes-grid">
+                <div class="mode-card">
+                    <div class="icon-wrap"><i class="fas fa-user-tie"></i></div>
+                    <h3>In‑Person Tutor</h3>
+                    <p>Face‑to‑face sessions at our location</p>
+                </div>
+                <div class="mode-card">
+                    <div class="icon-wrap"><i class="fas fa-home"></i></div>
+                    <h3>Home Tutor</h3>
+                    <p>We come to your home for convenience</p>
+                </div>
+                <div class="mode-card">
+                    <div class="icon-wrap"><i class="fas fa-video"></i></div>
+                    <h3>Online Tutor</h3>
+                    <p>Learn remotely with interactive tools</p>
+                </div>
+            </div>
+
+            <!-- We Give -->
+            <div class="text-center" style="margin-top: 3.5rem;">
+                <span class="section-badge"><i class="fas fa-star"></i> Our Promise</span>
+                <h2 class="section-title">What We <span class="highlight">Give</span></h2>
+            </div>
+
+            <div class="value-grid">
+                <div class="value-item">
+                    <i class="fas fa-users"></i>
+                    <h4>Skilled Tutors</h4>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-user-edit"></i>
+                    <h4>Personalized Learning</h4>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-medal"></i>
+                    <h4>Proven Results</h4>
+                </div>
+                <div class="value-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Flexible Schedules</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+    CONTACT
+    ============================================================ -->
+    <section id="contact" class="section-dark">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-badge"><i class="fas fa-envelope"></i> Connect</span>
+                <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
+                <p class="section-sub">Register now or reach out for any inquiries — we're here to help!</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Left: Contact Info -->
+                <div class="contact-info">
+                    <h3><i class="fas fa-phone-alt" style="color:var(--brand-accent);"></i> Call Us</h3>
+                    <p><i class="fas fa-phone"></i> 0991881896</p>
+                    <p><i class="fas fa-phone"></i> 0910977522</p>
+                    <p><i class="fas fa-phone"></i> 0911-938970A</p>
+
+                    <div class="location-detail">
+                        <h3 style="margin-top: 1.8rem; font-size:1.2rem;">
+                            <i class="fas fa-map-marker-alt" style="color:var(--brand-accent);"></i> Location
+                        </h3>
+                        <p><i class="fas fa-location-dot"></i> Lemikura Sub-city, Woreda 2</p>
+                        <p><i class="fas fa-location-dot"></i> In front of Ayat Full Gospel Church Rel</p>
+                    </div>
+
+                    <div class="map-wrap">
+                        <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3939.912515534432!2d38.7638525144467!3d9.014792693538578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zOcKwMDAnNTMuMiJOIDM4wrA0NSc1Ni4xIkU!5e0!3m2!1sen!2set!4v1650000000000!5m2!1sen!2set"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+
+            <!-- Right: Contact Form -->
+            <div class="contact-form-wrap">
+                <h3>Send a Message</h3>
+                <form id="contactForm" 
+      action="https://formsubmit.co/ajax/YOUR_EMAIL_HERE" 
+      method="POST"
+      onsubmit="return handleSubmit(event)">
+  
+  <!-- Required: keep this, but you can set _captcha to true if you want -->
+  <input type="hidden" name="_captcha" value="false" />
+
+  <!-- Remove the _next field, or keep it – it's ignored with AJAX -->
+  
+  <input type="text" id="name" name="name" placeholder="Your Name" required />
+  <input type="email" id="email" name="email" placeholder="Your Email" required />
+  <input type="tel" id="phone" name="phone" placeholder="Phone Number" />
+  <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+  <button type="submit" class="btn-primary">
+    <i class="fas fa-paper-plane"></i> Register / Send
+  </button>
+</form>
+<p id="formFeedback"></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================
+FOOTER
+============================================================ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-social">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+        </div>
+        <p>
+            &copy; 2026 Leverage Tutor Guide. All rights reserved.<br />
+            <span class="highlight">Learn Today, Lead Tomorrow</span>
+        </p>
+    </div>
+</footer>
+
+<!-- ============================================================
+JAVASCRIPT
+============================================================ -->
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+    });
+
+    // Close menu on link click (mobile)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('show');
+        });
+    });
+
+    // Contact form submission using FormSubmit AJAX
+const form = document.getElementById('contactForm');
+const feedback = document.getElementById('formFeedback');
+
+async function handleSubmit(event) {
+  event.preventDefault();
+
+  // Get values
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  // Validate
+  if (!name || !email || !message) {
+    feedback.textContent = '⚠️ Please fill in all required fields.';
+    feedback.style.color = '#f87171';
+    return false;
+  }
+
+  // Show "sending" state
+  feedback.textContent = '⏳ Sending...';
+  feedback.style.color = '#facc15';
+
+  // Prepare FormData
+  const formData = new FormData(form);
+
+  try {
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+    });
+
+    // Parse JSON response from FormSubmit
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      feedback.textContent = '✅ Thank you for submitting! We will contact you very soon.';
+      feedback.style.color = '#4ade80';
+      form.reset(); // clear the form
+    } else {
+      feedback.textContent = '❌ Something went wrong. Please try again.';
+      feedback.style.color = '#f87171';
+    }
+  } catch (error) {
+    feedback.textContent = '❌ Network error. Please check your connection.';
+    feedback.style.color = '#f87171';
+  }
+
+  // Clear feedback after 8 seconds (so they have time to read it)
+  setTimeout(() => {
+    feedback.textContent = '';
+  }, 8000);
+
+  return false;
+}
+
+// Attach the handler if you're not using inline onsubmit
+// form.addEventListener('submit', handleSubmit); 
+</script>
+
+</body>
+</html>
