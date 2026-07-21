@@ -660,7 +660,8 @@
         }
 
         .contact-form-wrap input,
-        .contact-form-wrap textarea {
+        .contact-form-wrap textarea,
+        .contact-form-wrap select {
             width: 100%;
             padding: 0.9rem 1.2rem;
             margin-bottom: 1rem;
@@ -673,13 +674,99 @@
             transition: var(--brand-transition);
         }
 
+        .contact-form-wrap select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            cursor: pointer;
+        }
+
+        .contact-form-wrap select option {
+            background: var(--brand-secondary);
+            color: var(--brand-white);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-row input,
+        .form-row select {
+            margin-bottom: 0;
+        }
+
+        .form-row + input,
+        .form-row + select,
+        .form-row + .form-row {
+            margin-top: 1rem;
+        }
+
+        .form-field-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--brand-gray);
+            margin-bottom: 0.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .form-field-label:first-of-type {
+            margin-top: 0;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin-bottom: 1rem;
+        }
+
+        .checkbox-pill {
+            position: relative;
+        }
+
+        .checkbox-pill input[type="checkbox"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-pill label {
+            display: inline-block;
+            padding: 0.45rem 1.1rem;
+            border-radius: 60px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--brand-gray);
+            transition: var(--brand-transition);
+            cursor: pointer;
+        }
+
+        .checkbox-pill input[type="checkbox"]:checked + label {
+            background: rgba(245, 184, 27, 0.15);
+            border-color: var(--brand-accent);
+            color: var(--brand-accent);
+        }
+
         .contact-form-wrap input::placeholder,
         .contact-form-wrap textarea::placeholder {
             color: rgba(255, 255, 255, 0.3);
         }
 
         .contact-form-wrap input:focus,
-        .contact-form-wrap textarea:focus {
+        .contact-form-wrap textarea:focus,
+        .contact-form-wrap select:focus {
             outline: none;
             border-color: var(--brand-accent);
             background: rgba(255, 255, 255, 0.06);
@@ -689,6 +776,7 @@
         .contact-form-wrap .btn-primary {
             width: 100%;
             justify-content: center;
+            margin-top: 0.5rem;
         }
 
         #formFeedback {
@@ -799,6 +887,11 @@
             .hero-badges .badge-item {
                 font-size: 0.75rem;
                 padding: 0.3rem 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
             }
         }
 
@@ -1058,7 +1151,7 @@
                     <h3><i class="fas fa-phone-alt" style="color:var(--brand-accent);"></i> Call Us</h3>
                     <p><i class="fas fa-phone"></i> 0991881896</p>
                     <p><i class="fas fa-phone"></i> 0910977522</p>
-                    <p><i class="fas fa-phone"></i> 0911-938970A</p>
+                    <p><i class="fas fa-phone"></i> 0911938970</p>
 
                     <div class="location-detail">
                         <h3 style="margin-top: 1.8rem; font-size:1.2rem;">
@@ -1080,21 +1173,103 @@
 
             <!-- Right: Contact Form -->
             <div class="contact-form-wrap">
-                <h3>Send a Message</h3>
+                <h3>Registration Form</h3>
                 <form id="contactForm" 
-      action="https://formsubmit.co/ajax/YOUR_EMAIL_HERE" 
+      action="https://formsubmit.co/ajax/petrosworku1996@gmail.com" 
       method="POST"
       onsubmit="return handleSubmit(event)">
   
   <!-- Required: keep this, but you can set _captcha to true if you want -->
   <input type="hidden" name="_captcha" value="false" />
+  <input type="hidden" name="_subject" value="New Registration - Leverage Tutor Guide" />
 
   <!-- Remove the _next field, or keep it – it's ignored with AJAX -->
-  
-  <input type="text" id="name" name="name" placeholder="Your Name" required />
-  <input type="email" id="email" name="email" placeholder="Your Email" required />
-  <input type="tel" id="phone" name="phone" placeholder="Phone Number" />
-  <textarea id="message" name="message" rows="4" placeholder="Your Message" required></textarea>
+
+  <label class="form-field-label" for="name">Student's Full Name</label>
+  <input type="text" id="name" name="Student Name" placeholder="e.g. Abebe Kebede" required />
+
+  <div class="form-row">
+    <div>
+      <label class="form-field-label" for="parentName">Parent / Guardian Name</label>
+      <input type="text" id="parentName" name="Parent or Guardian Name" placeholder="Kebede Tesfaye" />
+    </div>
+    <div>
+      <label class="form-field-label" for="grade">Age</label>
+      <input type="text" id="grade" name="Grade or Age" placeholder="e.g. Grade 5" required />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div>
+      <label class="form-field-label" for="email">Email Address</label>
+      <input type="email" id="email" name="Email" placeholder="you@example.com" required />
+    </div>
+    <div>
+      <label class="form-field-label" for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="Phone" placeholder="09XXXXXXXX" required />
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div>
+      <label class="form-field-label" for="curriculum">Curriculum</label>
+      <select id="curriculum" name="Curriculum" required>
+        <option value="" disabled selected>Select curriculum</option>
+        <option value="National Curriculum">National Curriculum</option>
+        <option value="Cambridge Curriculum">Cambridge Curriculum</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+    <div>
+      <label class="form-field-label" for="mode">Preferred Tutoring Mode</label>
+      <select id="mode" name="Preferred Mode" required>
+        <option value="" disabled selected>Select mode</option>
+        <option value="In-Person">In-Person</option>
+        <option value="Home Tutor">Home Tutor</option>
+        <option value="Online">Online</option>
+      </select>
+    </div>
+  </div>
+
+  <label class="form-field-label">Subject(s) Needed</label>
+  <div class="checkbox-group">
+    <div class="checkbox-pill">
+      <input type="checkbox" id="subj-algebra" value="Algebra" />
+      <label for="subj-algebra">Algebra</label>
+    </div>
+    <div class="checkbox-pill">
+      <input type="checkbox" id="subj-chemistry" value="Chemistry" />
+      <label for="subj-chemistry">Chemistry</label>
+    </div>
+    <div class="checkbox-pill">
+      <input type="checkbox" id="subj-geometry" value="Geometry" />
+      <label for="subj-geometry">Geometry</label>
+    </div>
+    <div class="checkbox-pill">
+      <input type="checkbox" id="subj-computing" value="Computing" />
+      <label for="subj-computing">Computing</label>
+    </div>
+    <div class="checkbox-pill">
+      <input type="checkbox" id="subj-physics" value="Physics" />
+      <label for="subj-physics">Physics</label>
+    </div>
+    <div class="checkbox-pill">
+      <input type="checkbox" id="subj-envsci" value="Environmental Science" />
+      <label for="subj-envsci">Environmental Science</label>
+    </div>
+    <div class="checkbox-pill">
+      <input type="checkbox" id="subj-biology" value="Biology" />
+      <label for="subj-biology">Biology</label>
+    </div>
+  </div>
+  <input type="hidden" id="subjectsHidden" name="Subjects" value="" />
+
+  <label class="form-field-label" for="availability">Preferred Schedule / Availability</label>
+  <input type="text" id="availability" name="Availability" placeholder="e.g. Weekday evenings, weekends" />
+
+  <label class="form-field-label" for="message">Additional Message</label>
+  <textarea id="message" name="Message" rows="4" placeholder="Anything else we should know?"></textarea>
+
   <button type="submit" class="btn-primary">
     <i class="fas fa-paper-plane"></i> Register / Send
   </button>
@@ -1151,11 +1326,14 @@ async function handleSubmit(event) {
 
   // Get values
   const name = document.getElementById('name').value.trim();
+  const grade = document.getElementById('grade').value.trim();
   const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const curriculum = document.getElementById('curriculum').value;
+  const mode = document.getElementById('mode').value;
 
-  // Validate
-  if (!name || !email || !message) {
+  // Validate required fields
+  if (!name || !grade || !email || !phone || !curriculum || !mode) {
     feedback.textContent = '⚠️ Please fill in all required fields.';
     feedback.style.color = '#f87171';
     return false;
@@ -1164,6 +1342,12 @@ async function handleSubmit(event) {
   // Show "sending" state
   feedback.textContent = '⏳ Sending...';
   feedback.style.color = '#facc15';
+
+  // Combine checked subject checkboxes into a single comma-separated value
+  const checkedSubjects = Array.from(
+    document.querySelectorAll('.checkbox-pill input[type="checkbox"]:checked')
+  ).map(cb => cb.value).join(', ');
+  document.getElementById('subjectsHidden').value = checkedSubjects;
 
   // Prepare FormData
   const formData = new FormData(form);
@@ -1178,7 +1362,7 @@ async function handleSubmit(event) {
     const result = await response.json();
 
     if (response.ok && result.success) {
-      feedback.textContent = '✅ Thank you for submitting! We will contact you very soon.';
+      feedback.textContent = '✅ Thank you for registering! We will contact you very soon.';
       feedback.style.color = '#4ade80';
       form.reset(); // clear the form
     } else {
