@@ -12,6 +12,67 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
 
     <link rel="stylesheet" href="styles.css" />
+
+    <!-- Additional styles for new form elements -->
+    <style>
+        /* Ensure consistency with existing styles */
+        .form-field-label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--brand-white, #f8f6f0);
+            margin-bottom: 4px;
+            margin-top: 12px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 8px 0 16px;
+        }
+
+        .checkbox-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .checkbox-pill input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--brand-accent, #f5b81b);
+            cursor: pointer;
+        }
+
+        .checkbox-pill label {
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--brand-white, #f8f6f0);
+        }
+
+        .mixed-input {
+            margin-top: 8px;
+            display: none;
+        }
+        .mixed-input.visible {
+            display: block;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -234,7 +295,7 @@
     </section>
 
     <!-- ============================================================
-    CONTACT
+    CONTACT — UPDATED REGISTRATION FORM
     ============================================================ -->
     <section id="contact" class="section-dark">
         <div class="container">
@@ -270,110 +331,125 @@
                 </div>
             </div>
 
-            <!-- Right: Contact Form -->
+            <!-- Right: Contact Form — UPDATED -->
             <div class="contact-form-wrap">
                 <h3>Registration Form</h3>
-                <form id="contactForm" 
-      action="https://formsubmit.co/ajax/YOUR_EMAIL_HERE" 
-      method="POST"
-      onsubmit="return handleSubmit(event)">
-  
-  <!-- Required: keep this, but you can set _captcha to true if you want -->
-  <input type="hidden" name="_captcha" value="false" />
-  <input type="hidden" name="_subject" value="New Registration - Leverage Tutor Guide" />
+                <form id="contactForm"
+                      action="https://formsubmit.co/ajax/YOUR_EMAIL_HERE"
+                      method="POST"
+                      onsubmit="return handleSubmit(event)">
 
-  <!-- Remove the _next field, or keep it – it's ignored with AJAX -->
+                    <!-- FormSubmit config -->
+                    <input type="hidden" name="_captcha" value="false" />
+                    <input type="hidden" name="_subject" value="New Registration - Leverage Tutor Guide" />
 
-  <label class="form-field-label" for="name">Student's Full Name</label>
-  <input type="text" id="name" name="Student Name" placeholder="e.g. Abebe Kebede" required />
+                    <!-- Student Name -->
+                    <label class="form-field-label" for="name">Student's Full Name</label>
+                    <input type="text" id="name" name="Student Name" placeholder="e.g. Abebe Kebede" required />
 
-  <div class="form-row">
-    <div>
-      <label class="form-field-label" for="parentName">Parent / Guardian Name</label>
-      <input type="text" id="parentName" name="Parent or Guardian Name" placeholder="Kebede Tesfaye" />
-    </div>
-    <div>
-      <label class="form-field-label" for="grade">Grade</label>
-      <input type="text" id="grade" name="Grade or Age" placeholder="e.g. Grade 6" required />
-    </div>
-  </div>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-field-label" for="parentName">Parent / Guardian Name</label>
+                            <input type="text" id="parentName" name="Parent or Guardian Name" placeholder="Kebede Tesfaye" />
+                        </div>
+                        <div>
+                            <label class="form-field-label" for="grade">Grade</label>
+                            <input type="text" id="grade" name="Grade or Age" placeholder="e.g. Grade 6" required />
+                        </div>
+                    </div>
 
-  <div class="form-row">
-    <div>
-      <label class="form-field-label" for="email">Email Address</label>
-      <input type="email" id="email" name="Email" placeholder="you@example.com" required />
-    </div>
-    <div>
-      <label class="form-field-label" for="phone">Phone Number</label>
-      <input type="tel" id="phone" name="Phone" placeholder="09XXXXXXXX" required />
-    </div>
-  </div>
+                    <div class="form-row">
+                        <div>
+                            <label class="form-field-label" for="email">Email Address</label>
+                            <input type="email" id="email" name="Email" placeholder="you@example.com" required />
+                        </div>
+                        <div>
+                            <label class="form-field-label" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="Phone" placeholder="09XXXXXXXX" required />
+                        </div>
+                    </div>
 
-  <div class="form-row">
-    <div>
-      <label class="form-field-label" for="curriculum">Curriculum</label>
-      <select id="curriculum" name="Curriculum" required>
-        <option value="" disabled selected>Select curriculum</option>
-        <option value="National Curriculum">National Curriculum</option>
-        <option value="Cambridge Curriculum">Cambridge Curriculum</option>
-        <option value="Other">Other</option>
-      </select>
-    </div>
-    <div>
-      <label class="form-field-label" for="mode">Preferred Tutoring Mode</label>
-      <select id="mode" name="Preferred Mode" required>
-        <option value="" disabled selected>Select mode</option>
-        <option value="In-Person">In-Person</option>
-        <option value="Home Tutor">Home Tutor</option>
-        <option value="Online">Online</option>
-      </select>
-    </div>
-  </div>
+                    <!-- ===== NEW: Curriculum with Mixed option ===== -->
+                    <div class="form-row">
+                        <div>
+                            <label class="form-field-label" for="curriculum">Curriculum</label>
+                            <select id="curriculum" name="Curriculum" required>
+                                <option value="" disabled selected>Select curriculum</option>
+                                <option value="National Curriculum">National Curriculum</option>
+                                <option value="Cambridge Curriculum">Cambridge Curriculum</option>
+                                <option value="USA">USA</option>
+                                <option value="Mixed">Mixed (specify below)</option>
+                            </select>
+                            <div class="mixed-input" id="curriculumMixed">
+                                <input type="text" name="Curriculum Specify" placeholder="Please specify which curricula (e.g., National + Cambridge)" />
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-field-label" for="mode">Preferred Tutoring Mode</label>
+                            <select id="mode" name="Preferred Mode" required>
+                                <option value="" disabled selected>Select mode</option>
+                                <option value="In-Person">In-Person</option>
+                                <option value="Home Tutor">Home Tutor</option>
+                                <option value="Online">Online</option>
+                                <option value="Mixed">Mixed (specify below)</option>
+                            </select>
+                            <div class="mixed-input" id="modeMixed">
+                                <input type="text" name="Mode Specify" placeholder="e.g., 2 days online + 1 day in person" />
+                            </div>
+                        </div>
+                    </div>
 
-  <label class="form-field-label">Subject(s) Needed</label>
-  <div class="checkbox-group">
-    <div class="checkbox-pill">
-      <input type="checkbox" id="subj-algebra" value="Algebra" />
-      <label for="subj-algebra">Algebra</label>
-    </div>
-    <div class="checkbox-pill">
-      <input type="checkbox" id="subj-chemistry" value="Chemistry" />
-      <label for="subj-chemistry">Chemistry</label>
-    </div>
-    <div class="checkbox-pill">
-      <input type="checkbox" id="subj-geometry" value="Geometry" />
-      <label for="subj-geometry">Geometry</label>
-    </div>
-    <div class="checkbox-pill">
-      <input type="checkbox" id="subj-computing" value="Computing" />
-      <label for="subj-computing">Computing</label>
-    </div>
-    <div class="checkbox-pill">
-      <input type="checkbox" id="subj-physics" value="Physics" />
-      <label for="subj-physics">Physics</label>
-    </div>
-    <div class="checkbox-pill">
-      <input type="checkbox" id="subj-envsci" value="Environmental Science" />
-      <label for="subj-envsci">Environmental Science</label>
-    </div>
-    <div class="checkbox-pill">
-      <input type="checkbox" id="subj-biology" value="Biology" />
-      <label for="subj-biology">Biology</label>
-    </div>
-  </div>
-  <input type="hidden" id="subjectsHidden" name="Subjects" value="" />
+                    <!-- Subjects (checkbox list) -->
+                    <label class="form-field-label">Subject(s) Needed</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-pill">
+                            <input type="checkbox" id="subj-algebra" value="Algebra" />
+                            <label for="subj-algebra">Algebra</label>
+                        </div>
+                        <div class="checkbox-pill">
+                            <input type="checkbox" id="subj-chemistry" value="Chemistry" />
+                            <label for="subj-chemistry">Chemistry</label>
+                        </div>
+                        <div class="checkbox-pill">
+                            <input type="checkbox" id="subj-geometry" value="Geometry" />
+                            <label for="subj-geometry">Geometry</label>
+                        </div>
+                        <div class="checkbox-pill">
+                            <input type="checkbox" id="subj-computing" value="Computing" />
+                            <label for="subj-computing">Computing</label>
+                        </div>
+                        <div class="checkbox-pill">
+                            <input type="checkbox" id="subj-physics" value="Physics" />
+                            <label for="subj-physics">Physics</label>
+                        </div>
+                        <div class="checkbox-pill">
+                            <input type="checkbox" id="subj-envsci" value="Environmental Science" />
+                            <label for="subj-envsci">Environmental Science</label>
+                        </div>
+                        <div class="checkbox-pill">
+                            <input type="checkbox" id="subj-biology" value="Biology" />
+                            <label for="subj-biology">Biology</label>
+                        </div>
+                    </div>
+                    <input type="hidden" id="subjectsHidden" name="Subjects" value="" />
 
-  <label class="form-field-label" for="availability">Preferred Schedule / Availability</label>
-  <input type="text" id="availability" name="Availability" placeholder="e.g. Weekday evenings, weekends" />
+                    <!-- Availability -->
+                    <label class="form-field-label" for="availability">Preferred Schedule / Availability</label>
+                    <input type="text" id="availability" name="Availability" placeholder="e.g. Weekday evenings, weekends" />
 
-  <label class="form-field-label" for="message">Additional Message</label>
-  <textarea id="message" name="Message" rows="4" placeholder="Anything else we should know?"></textarea>
+                    <!-- ===== NEW: Anything else about child/ren ===== -->
+                    <label class="form-field-label" for="childDetails">Anything else we should know about your child/ren?</label>
+                    <textarea id="childDetails" name="Child Details" rows="3" placeholder="e.g. specific learning needs, goals, challenges, etc."></textarea>
 
-  <button type="submit" class="btn-primary">
-    <i class="fas fa-paper-plane"></i> Register / Send
-  </button>
-</form>
-<p id="formFeedback"></p>
+                    <!-- Additional message -->
+                    <label class="form-field-label" for="message">Additional Message</label>
+                    <textarea id="message" name="Message" rows="2" placeholder="Any other questions or information..."></textarea>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i> Register / Send
+                    </button>
+                </form>
+                <p id="formFeedback"></p>
             </div>
         </div>
     </div>
@@ -402,7 +478,124 @@ FOOTER
 <!-- ============================================================
 JAVASCRIPT
 ============================================================ -->
-<script src="script.js"></script>
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('show');
+    });
+
+    // Close menu on link click (mobile)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('show');
+        });
+    });
+
+    // ===== FORM HANDLING =====
+    (function() {
+        const form = document.getElementById('contactForm');
+        const feedback = document.getElementById('formFeedback');
+
+        // Show/hide "Mixed" input fields
+        const curriculumSelect = document.getElementById('curriculum');
+        const curriculumMixed = document.getElementById('curriculumMixed');
+        const modeSelect = document.getElementById('mode');
+        const modeMixed = document.getElementById('modeMixed');
+
+        function toggleMixed(select, container) {
+            if (select.value === 'Mixed') {
+                container.classList.add('visible');
+            } else {
+                container.classList.remove('visible');
+            }
+        }
+
+        curriculumSelect.addEventListener('change', function() {
+            toggleMixed(this, curriculumMixed);
+        });
+        modeSelect.addEventListener('change', function() {
+            toggleMixed(this, modeMixed);
+        });
+
+        // Initial check (in case "Mixed" is pre-selected — not likely)
+        toggleMixed(curriculumSelect, curriculumMixed);
+        toggleMixed(modeSelect, modeMixed);
+
+        // Collect selected subjects into hidden field before submit
+        function collectSubjects() {
+            const checkboxes = document.querySelectorAll('.checkbox-group input[type="checkbox"]:checked');
+            const selected = Array.from(checkboxes).map(cb => cb.value);
+            document.getElementById('subjectsHidden').value = selected.join(', ');
+            return selected;
+        }
+
+        // Form submission via AJAX
+        window.handleSubmit = async function(event) {
+            event.preventDefault();
+
+            // Validate required fields
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const grade = document.getElementById('grade').value.trim();
+
+            if (!name || !email || !phone || !grade) {
+                feedback.textContent = '⚠️ Please fill in all required fields.';
+                feedback.style.color = '#f87171';
+                return false;
+            }
+
+            // Collect subjects
+            collectSubjects();
+
+            // Show sending status
+            feedback.textContent = '⏳ Sending registration...';
+            feedback.style.color = '#facc15';
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.success) {
+                    feedback.textContent = '✅ Thank you for registering! We will contact you very soon.';
+                    feedback.style.color = '#4ade80';
+                    form.reset();
+                    // Reset mixed inputs
+                    curriculumMixed.classList.remove('visible');
+                    modeMixed.classList.remove('visible');
+                } else {
+                    feedback.textContent = '❌ Something went wrong. Please try again.';
+                    feedback.style.color = '#f87171';
+                }
+            } catch (error) {
+                feedback.textContent = '❌ Network error. Please check your connection.';
+                feedback.style.color = '#f87171';
+            }
+
+            // Clear feedback after 8 seconds
+            setTimeout(() => {
+                feedback.textContent = '';
+            }, 8000);
+
+            return false;
+        };
+
+        // Ensure collectSubjects runs on submit (also called inside handleSubmit)
+        // Attach event listener to form to collect subjects before submission
+        form.addEventListener('submit', function(e) {
+            collectSubjects(); // just to be safe
+        });
+    })();
+</script>
 
 </body>
 </html>
